@@ -1,0 +1,173 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #0b0f19;
+  --color-navy-light: #161f38;
+  --color-accent: #0284c7;
+  --color-accent-hover: #0369a1;
+  --color-emerald-glow: #10b981;
+  --color-emerald-dark: #064e3b;
+  --color-cream: #f8fafc;
+  --color-border: #e2e8f0;
+  --color-muted: #64748b;
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+  --font-serif: "Outfit", "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 50%, #e2e8f0 100%);
+    color: var(--color-navy);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-attachment: fixed;
+  }
+}
+
+@layer utilities {
+  .glass {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+  }
+
+  .glass-dark {
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .glass-emerald {
+    background: rgba(16, 185, 129, 0.05);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(16, 185, 129, 0.15);
+  }
+
+  .shadow-glow {
+    box-shadow: 0 10px 30px -10px rgba(14, 165, 233, 0.15), 0 1px 3px rgba(0, 0, 0, 0.05);
+  }
+
+  .shadow-glow-hover {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .shadow-glow-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px -15px rgba(14, 165, 233, 0.25), 0 2px 8px rgba(14, 165, 233, 0.05);
+  }
+
+  /* Radar scanner sweep animation */
+  .radar-container {
+    position: relative;
+    width: 140px;
+    height: 140px;
+    background: radial-gradient(circle, rgba(16, 185, 129, 0.15) 0%, rgba(16, 185, 129, 0.02) 70%, transparent 100%);
+    border-radius: 50%;
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    overflow: hidden;
+  }
+
+  .radar-sweep {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 50%;
+    height: 50%;
+    background: linear-gradient(45deg, rgba(16, 185, 129, 0.4) 0%, transparent 100%);
+    transform-origin: top left;
+    animation: radar-sweep 3s linear infinite;
+    border-radius: 0 100% 0 0;
+  }
+
+  .radar-blip {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background-color: var(--color-success);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--color-success);
+    animation: blip-pulse 1.5s ease-out infinite;
+  }
+
+  /* Soundwave equalizer bars */
+  .soundwave-container {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    height: 24px;
+  }
+
+  .soundwave-bar {
+    width: 3px;
+    height: 4px;
+    background-color: white;
+    border-radius: 2px;
+    animation: soundwave-bounce 0.8s ease-in-out infinite alternate;
+  }
+
+  .soundwave-bar:nth-child(1) { animation-delay: 0.1s; }
+  .soundwave-bar:nth-child(2) { animation-delay: 0.4s; }
+  .soundwave-bar:nth-child(3) { animation-delay: 0.2s; }
+  .soundwave-bar:nth-child(4) { animation-delay: 0.6s; }
+  .soundwave-bar:nth-child(5) { animation-delay: 0.3s; }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(100, 116, 139, 0.2);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(100, 116, 139, 0.4);
+  }
+}
+
+@keyframes radar-sweep {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes blip-pulse {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.3;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+    box-shadow: 0 0 14px var(--color-success);
+  }
+  100% {
+    transform: scale(0.8);
+    opacity: 0.3;
+  }
+}
+
+@keyframes soundwave-bounce {
+  from {
+    height: 4px;
+  }
+  to {
+    height: 20px;
+  }
+}
